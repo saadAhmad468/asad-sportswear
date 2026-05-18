@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+  --color-brand-red: #e10600;
+  --color-brand-red-dark: #b80500;
+  --color-surface: #0a0a0a;
+  --color-surface-elevated: #141414;
+  --color-surface-glass: rgba(20, 20, 20, 0.75);
+  --color-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-[#050505] text-white antialiased font-sans;
+  min-height: 100vh;
+}
+
+.glass {
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-white via-white to-[#e10600] bg-clip-text text-transparent;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#e10600] text-white font-semibold uppercase tracking-wider text-sm transition-all duration-300 hover:bg-[#b80500] hover:shadow-[0_0_30px_rgba(225,6,0,0.4)] active:scale-[0.98];
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/30 text-white font-semibold uppercase tracking-wider text-sm transition-all duration-300 hover:border-[#e10600] hover:text-[#e10600] active:scale-[0.98];
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-white/80 font-medium transition-colors hover:text-[#e10600];
+}
+
+.input-field {
+  @apply w-full bg-white/5 border border-white/10 px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:border-[#e10600] transition-colors;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  @apply text-4xl md:text-5xl lg:text-6xl uppercase tracking-wide;
+}
+
+.card-hover {
+  @apply transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)];
+}
