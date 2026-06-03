@@ -10,15 +10,15 @@ const faqs = [
   { q: 'Do you offer team / bulk orders?', a: 'Yes! We offer custom team kits for football and cricket clubs. Contact us for bulk pricing and customization.' },
   { q: 'What payment methods do you accept?', a: 'We accept Cash on Delivery, bank transfer, and card payments (demo mode on this frontend).' },
   { q: 'How do I track my order?', a: 'Once your order ships, you will receive a tracking number via email and SMS.' },
-  { q: 'Are your products authentic?', a: 'All ASAD SPORTSWEAR products are 100% authentic with quality guarantees on every purchase.' },
+  { q: 'Are your products authentic?', a: 'All Aurex Sports products are 100% authentic with quality guarantees on every purchase.' },
 ]
 
 function FAQItem({ item, isOpen, onToggle }) {
   return (
     <div className="border-b border-white/10">
-      <button onClick={onToggle} className="w-full flex items-center justify-between py-5 text-left hover:text-[#e10600] transition-colors">
+      <button onClick={onToggle} className="w-full flex items-center justify-between py-5 text-left hover:text-[#C9A84C] transition-colors">
         <span className="font-medium pr-4">{item.q}</span>
-        <ChevronDown className={`w-5 h-5 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-[#e10600]' : ''}`} />
+        <ChevronDown className={`w-5 h-5 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-[#C9A84C]' : ''}`} />
       </button>
       <AnimatePresence>
         {isOpen && (
@@ -41,10 +41,10 @@ export default function FAQ() {
 
   return (
     <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
-      <SEO title="FAQ" description="Frequently asked questions about ASAD SPORTSWEAR orders, shipping, and returns." />
+      <SEO title="FAQ" description="Frequently asked questions about Aurex Sports orders, shipping, and returns." />
       <Breadcrumb items={[{ label: 'FAQ' }]} />
       <h1 className="section-title mb-4">FAQ</h1>
-      <p className="text-white/50 mb-10">Find answers to common questions about shopping with ASAD SPORTSWEAR.</p>
+      <p className="text-white/50 mb-10">Find answers to common questions about shopping with Aurex Sports.</p>
       <div className="glass px-6">
         {faqs.map((item, i) => (
           <FAQItem key={i} item={item} isOpen={openIndex === i} onToggle={() => setOpenIndex(openIndex === i ? -1 : i)} />

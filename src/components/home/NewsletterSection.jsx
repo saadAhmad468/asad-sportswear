@@ -1,47 +1,24 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { Send } from 'lucide-react'
 import { useToast } from '../../context/ToastContext'
+import { useScrollReveal } from '../../hooks/useScrollReveal'
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState('')
   const { addToast } = useToast()
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    if (email.trim()) {
-      addToast('Thanks for subscribing!', 'success')
-      setEmail('')
-    }
-  }
+  const ref = useScrollReveal()
 
   return (
-    <section className="py-20 px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="max-w-4xl mx-auto glass p-10 md:p-16 text-center relative overflow-hidden"
-      >
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#e10600]/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-        <h2 className="section-title mb-4 relative">Stay In The Game</h2>
-        <p className="text-white/50 mb-8 max-w-md mx-auto relative">
-          Subscribe for exclusive drops, athlete stories, and 15% off your first order.
-        </p>
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto relative">
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
-            required
-            className="input-field flex-1"
-          />
-          <button type="submit" className="btn-primary whitespace-nowrap">
-            Subscribe <Send className="w-4 h-4" />
-          </button>
+    <section ref={ref} className="py-20 px-4">
+      <div className="reveal max-w-4xl mx-auto card-premium p-10 md:p-16 text-center">
+        <div className="gold-rule mx-auto mb-6" />
+        <h2 className="font-display text-4xl md:text-5xl font-bold uppercase text-white">Join The Squad</h2>
+        <p className="font-body text-[#888888] mt-4 mb-8">Early access to drops and team order discounts.</p>
+        <form onSubmit={(e) => { e.preventDefault(); addToast('Subscribed!'); setEmail('') }} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" required className="input-field flex-1 min-h-[44px]" />
+          <button type="submit" className="btn-primary min-h-[44px] whitespace-nowrap">Subscribe <Send className="w-4 h-4 inline ml-1" /></button>
         </form>
-      </motion.div>
+      </div>
     </section>
   )
 }

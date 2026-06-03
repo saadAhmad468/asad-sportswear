@@ -1,4 +1,4 @@
-# ASAD SPORTSWEAR
+# Aurex Sports
 
 Premium sportswear ecommerce frontend built with React, Vite, Tailwind CSS, and Framer Motion.
 
@@ -80,4 +80,4 @@ Set `VITE_USE_MOCK=false` and `VITE_API_URL` in `.env` to switch from mock data 
 
 ## License
 
-Private — ASAD SPORTSWEAR
+Private — Aurex Sports

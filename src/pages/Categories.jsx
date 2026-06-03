@@ -12,7 +12,7 @@ export default function Categories() {
       <Breadcrumb items={[{ label: 'Categories' }]} />
 
       <div className="mb-12">
-        <p className="text-[#e10600] text-sm uppercase tracking-[0.3em] mb-2">Explore</p>
+        <p className="text-[#C9A84C] text-sm uppercase tracking-[0.3em] mb-2">Explore</p>
         <h1 className="section-title">All Categories</h1>
         <p className="text-white/50 mt-4 max-w-xl">Find the perfect gear for your sport. From training essentials to match-day kits.</p>
       </div>
@@ -30,11 +30,11 @@ export default function Categories() {
               <img src={cat.image} alt={cat.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent" />
               <div className="absolute inset-0 flex flex-col justify-center p-8 md:p-12">
-                <h2 className="font-display text-4xl md:text-5xl uppercase tracking-wide group-hover:text-[#e10600] transition-colors">
+                <h2 className="font-display text-4xl md:text-5xl uppercase tracking-wide group-hover:text-[#C9A84C] transition-colors">
                   {cat.name}
                 </h2>
                 <p className="text-white/50 mt-2 max-w-sm">{cat.description}</p>
-                <span className="inline-flex items-center gap-2 text-[#e10600] text-sm uppercase tracking-widest mt-4 font-semibold">
+                <span className="inline-flex items-center gap-2 text-[#C9A84C] text-sm uppercase tracking-widest mt-4 font-semibold">
                   {cat.productCount}+ Products <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </span>
               </div>

@@ -9,53 +9,29 @@ export function ToastProvider({ children }) {
 
   const addToast = useCallback((message, type = 'success') => {
     const id = Date.now()
-    setToasts((prev) => [...prev, { id, message, type }])
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id))
-    }, 3500)
+    setToasts((p) => [...p, { id, message, type }])
+    setTimeout(() => setToasts((p) => p.filter((t) => t.id !== id)), 3500)
   }, [])
 
-  const removeToast = (id) => setToasts((prev) => prev.filter((t) => t.id !== id))
-
-  const icons = {
-    success: CheckCircle,
-    error: XCircle,
-    info: Info,
-  }
+  const icons = { success: CheckCircle, error: XCircle, info: Info }
 
   return (
     <ToastContext.Provider value={{ addToast }}>
       {children}
-      <motion.div className="fixed bottom-6 right-6 z-[100] flex flex-col gap-3 max-w-sm">
+      <div className="fixed bottom-6 right-6 z-[100] flex flex-col gap-3 max-w-sm">
         <AnimatePresence>
-          {toasts.map((toast) => {
-            const Icon = icons[toast.type] || Info
+          {toasts.map((t) => {
+            const Icon = icons[t.type] || Info
             return (
-              <motion.div
-                key={toast.id}
-                initial={{ opacity: 0, x: 80, scale: 0.9 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 80, scale: 0.9 }}
-                className="glass flex items-center gap-3 px-4 py-3 shadow-2xl"
-              >
-                <Icon
-                  className={`w-5 h-5 shrink-0 ${
-                    toast.type === 'success'
-                      ? 'text-green-400'
-                      : toast.type === 'error'
-                        ? 'text-red-400'
-                        : 'text-blue-400'
-                  }`}
-                />
-                <p className="text-sm text-white/90 flex-1">{toast.message}</p>
-                <button onClick={() => removeToast(toast.id)} className="text-white/40 hover:text-white">
-                  <X className="w-4 h-4" />
-                </button>
+              <motion.div key={t.id} initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 60 }} className="card-premium flex items-center gap-3 px-4 py-3">
+                <Icon className={`w-5 h-5 shrink-0 ${t.type === 'success' ? 'text-[#C9A84C]' : t.type === 'error' ? 'text-red-400' : 'text-[#E8C97A]'}`} />
+                <p className="font-body text-sm flex-1">{t.message}</p>
+                <button onClick={() => setToasts((p) => p.filter((x) => x.id !== t.id))}><X className="w-4 h-4 text-[#888888]" /></button>
               </motion.div>
             )
           })}
         </AnimatePresence>
-      </motion.div>
+      </div>
     </ToastContext.Provider>
   )
 }

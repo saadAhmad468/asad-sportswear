@@ -42,8 +42,8 @@ export default function Wishlist() {
                 <img src={item.image} alt={item.title} className="w-24 h-28 object-cover" />
               </Link>
               <div className="flex-1">
-                <Link to={`/product/${item.id}`} className="font-medium hover:text-[#e10600]">{item.title}</Link>
-                <p className="text-[#e10600] font-semibold mt-2">{formatPrice(item.price)}</p>
+                <Link to={`/product/${item.id}`} className="font-medium hover:text-[#C9A84C]">{item.title}</Link>
+                <p className="text-[#C9A84C] font-semibold mt-2">{formatPrice(item.price)}</p>
                 <div className="flex gap-2 mt-4">
                   <button onClick={() => handleAddToCart(item)} className="btn-primary text-xs px-3 py-2">
                     <ShoppingBag className="w-3 h-3" />

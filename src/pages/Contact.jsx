@@ -17,7 +17,7 @@ export default function Contact() {
 
   return (
     <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <SEO title="Contact Us" description="Get in touch with ASAD SPORTSWEAR. We're here to help." />
+      <SEO title="Contact Us" description="Get in touch with Aurex Sports. We're here to help." />
       <Breadcrumb items={[{ label: 'Contact' }]} />
 
       <div className="grid lg:grid-cols-2 gap-12 mt-8">
@@ -29,11 +29,11 @@ export default function Contact() {
             {[
               { icon: MapPin, text: 'Saith House 33-H, Valencia Town, Lahore ' },
               { icon: Phone, text: '+92 3056623594' },
-              { icon: Mail, text: 'asadsportswear.gmail.com' },
+              { icon: Mail, text: 'hello@aurexsports.com' },
               { icon: Clock, text: 'Mon - Sat: 10:00 AM - 8:00 PM' },
             ].map(({ icon: Icon, text }) => (
               <div key={text} className="flex items-start gap-4">
-                <Icon className="w-5 h-5 text-[#e10600] shrink-0 mt-0.5" />
+                <Icon className="w-5 h-5 text-[#C9A84C] shrink-0 mt-0.5" />
                 <p className="text-white/70">{text}</p>
               </div>
             ))}

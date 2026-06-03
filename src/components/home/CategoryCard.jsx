@@ -22,7 +22,7 @@ export default function CategoryCard({ category, index = 0 }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6">
-          <h3 className="font-display text-2xl md:text-3xl uppercase tracking-wide text-white group-hover:text-[#e10600] transition-colors">
+          <h3 className="font-display text-2xl md:text-3xl uppercase tracking-wide text-white group-hover:text-[#C9A84C] transition-colors">
             {category.name}
           </h3>
           <span className="inline-flex items-center gap-1 text-white/50 text-sm mt-2 group-hover:text-white transition-colors">

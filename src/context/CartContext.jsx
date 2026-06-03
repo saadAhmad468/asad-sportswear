@@ -4,7 +4,7 @@ const CartContext = createContext(null)
 
 const loadCart = () => {
   try {
-    const saved = localStorage.getItem('asad_cart')
+    const saved = localStorage.getItem('aurex_cart')
     return saved ? JSON.parse(saved) : []
   } catch {
     return []
@@ -46,7 +46,7 @@ export function CartProvider({ children }) {
   const [items, dispatch] = useReducer(cartReducer, [], loadCart)
 
   useEffect(() => {
-    localStorage.setItem('asad_cart', JSON.stringify(items))
+    localStorage.setItem('aurex_cart', JSON.stringify(items))
   }, [items])
 
   const addToCart = (product, { size, color, quantity = 1 }) => {

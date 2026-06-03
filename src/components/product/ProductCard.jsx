@@ -1,116 +1,67 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { Heart, ShoppingBag, Eye, Star } from 'lucide-react'
+import { Heart } from 'lucide-react'
 import { formatPrice, calcDiscount } from '../../utils/format'
 import { useCart } from '../../context/CartContext'
 import { useWishlist } from '../../context/WishlistContext'
 import { useToast } from '../../context/ToastContext'
-import QuickViewModal from './QuickViewModal'
+import ProductImage from '../ui/ProductImage'
+import { categories } from '../../data/categories'
+
+const labels = Object.fromEntries(categories.map((c) => [c.id, c.name]))
 
 export default function ProductCard({ product, index = 0 }) {
-  const [quickView, setQuickView] = useState(false)
   const { addToCart } = useCart()
   const { toggleWishlist, isInWishlist } = useWishlist()
   const { addToast } = useToast()
   const discount = calcDiscount(product.price, product.oldPrice)
   const wished = isInWishlist(product.id)
 
-  const handleAddToCart = (e) => {
+  const handleAdd = (e) => {
     e.preventDefault()
-    addToCart(product, {
-      size: product.sizes[0],
-      color: product.colors[0],
-      quantity: 1,
-    })
+    addToCart(product, { size: product.sizes[0], color: product.colors[0], quantity: 1 })
     addToast(`${product.title} added to cart`)
   }
 
-  const handleWishlist = (e) => {
-    e.preventDefault()
-    toggleWishlist(product)
-    addToast(wished ? 'Removed from wishlist' : 'Added to wishlist')
-  }
-
   return (
-    <>
-      <motion.article
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: index * 0.05, duration: 0.5 }}
-        className="group relative"
-      >
-        <Link to={`/product/${product.id}`} className="block">
-          <div className="relative aspect-[3/4] overflow-hidden bg-[#141414] mb-4">
-            <img
-              src={product.images[0]}
-              alt={product.title}
-              loading="lazy"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-            {discount > 0 && (
-              <span className="absolute top-3 left-3 bg-[#e10600] text-white text-xs font-bold px-2 py-1 uppercase">
-                -{discount}%
-              </span>
-            )}
-            {product.tags.includes('new') && (
-              <span className="absolute top-3 right-3 bg-white text-black text-xs font-bold px-2 py-1 uppercase">
-                New
-              </span>
-            )}
-            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
-              <button
-                onClick={handleAddToCart}
-                className="w-11 h-11 bg-white text-black flex items-center justify-center hover:bg-[#e10600] hover:text-white transition-colors"
-                aria-label="Add to cart"
-              >
-                <ShoppingBag className="w-5 h-5" />
-              </button>
-              <button
-                onClick={(e) => {
-                  e.preventDefault()
-                  setQuickView(true)
-                }}
-                className="w-11 h-11 bg-white/10 backdrop-blur text-white flex items-center justify-center hover:bg-[#e10600] transition-colors border border-white/20"
-                aria-label="Quick view"
-              >
-                <Eye className="w-5 h-5" />
-              </button>
-              <button
-                onClick={handleWishlist}
-                className={`w-11 h-11 flex items-center justify-center transition-colors border ${
-                  wished
-                    ? 'bg-[#e10600] text-white border-[#e10600]'
-                    : 'bg-white/10 backdrop-blur text-white border-white/20 hover:bg-[#e10600] hover:border-[#e10600]'
-                }`}
-                aria-label="Add to wishlist"
-              >
-                <Heart className={`w-5 h-5 ${wished ? 'fill-current' : ''}`} />
-              </button>
-            </div>
+    <article className="reveal card-premium group overflow-hidden" style={{ transitionDelay: `${index * 100}ms` }}>
+      <Link to={`/product/${product.id}`} className="block">
+        <div className="relative overflow-hidden">
+          <ProductImage src={product.images?.[0]} alt={product.title} category={product.category} />
+          {discount > 0 && (
+            <span className="absolute top-3 left-3 bg-[#C9A84C] text-[#0A0A0A] text-[10px] font-display font-bold px-2 py-1 uppercase">
+              -{discount}%
+            </span>
+          )}
+          <button
+            onClick={(e) => {
+              e.preventDefault()
+              toggleWishlist(product)
+              addToast(wished ? 'Removed from wishlist' : 'Added to wishlist')
+            }}
+            className={`absolute top-3 right-3 p-2 border rounded-[2px] ${wished ? 'bg-[#C9A84C] border-[#C9A84C] text-[#0A0A0A]' : 'border-[rgba(201,168,76,0.3)] text-white hover:border-[#C9A84C]'}`}
+            aria-label="Wishlist"
+          >
+            <Heart className={`w-4 h-4 ${wished ? 'fill-current' : ''}`} />
+          </button>
+        </div>
+        <div className="p-4 border-t border-[rgba(201,168,76,0.1)]">
+          <p className="font-body text-[10px] uppercase tracking-[0.15em] text-[#C9A84C]">{labels[product.category] || product.category}</p>
+          <h3 className="font-display text-base font-bold uppercase text-white mt-1 line-clamp-1 group-hover:text-[#C9A84C] transition-colors">
+            {product.title}
+          </h3>
+          <p className="font-body text-[13px] text-[#888888] mt-1 line-clamp-2 min-h-[2.5rem]">{product.description}</p>
+          <div className="flex items-center justify-between mt-4 pt-3 border-t border-[rgba(201,168,76,0.1)]">
+            <span className="font-body text-lg font-medium text-white">{formatPrice(product.price)}</span>
+            <button
+              onClick={handleAdd}
+              type="button"
+              className="font-display text-xs uppercase text-[#C9A84C] hover:text-[#E8C97A] transition-colors min-h-[44px] px-2 cursor-pointer"
+            >
+              Add to cart →
+            </button>
           </div>
-          <div className="space-y-1">
-            <p className="text-white/40 text-xs uppercase tracking-widest">{product.brand}</p>
-            <h3 className="text-white font-medium group-hover:text-[#e10600] transition-colors line-clamp-1">
-              {product.title}
-            </h3>
-            <div className="flex items-center gap-1">
-              <Star className="w-3.5 h-3.5 fill-[#e10600] text-[#e10600]" />
-              <span className="text-white/60 text-sm">{product.rating}</span>
-              <span className="text-white/30 text-sm">({product.reviews})</span>
-            </div>
-            <div className="flex items-center gap-2 pt-1">
-              <span className="text-white font-semibold">{formatPrice(product.price)}</span>
-              {product.oldPrice && (
-                <span className="text-white/40 text-sm line-through">{formatPrice(product.oldPrice)}</span>
-              )}
-            </div>
-          </div>
-        </Link>
-      </motion.article>
-
-      <QuickViewModal product={product} isOpen={quickView} onClose={() => setQuickView(false)} />
-    </>
+        </div>
+      </Link>
+    </article>
   )
 }

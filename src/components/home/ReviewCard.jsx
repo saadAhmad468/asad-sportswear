@@ -1,29 +1,22 @@
-import { motion } from 'framer-motion'
 import { Star, Quote } from 'lucide-react'
 
 export default function ReviewCard({ testimonial, index = 0 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
-      className="glass p-8 h-full flex flex-col"
-    >
-      <Quote className="w-8 h-8 text-[#e10600] mb-4" />
-      <p className="text-white/70 leading-relaxed flex-1 mb-6">&ldquo;{testimonial.text}&rdquo;</p>
-      <div className="flex items-center gap-1 mb-4">
+    <article className="reveal card-premium p-8 flex flex-col h-full" style={{ transitionDelay: `${index * 100}ms` }}>
+      <Quote className="w-8 h-8 text-[#C9A84C] mb-4" strokeWidth={1.5} />
+      <p className="font-body text-[#BBBBBB] text-sm flex-1 leading-relaxed">&ldquo;{testimonial.text}&rdquo;</p>
+      <div className="flex gap-1 my-4">
         {[...Array(testimonial.rating)].map((_, i) => (
-          <Star key={i} className="w-4 h-4 fill-[#e10600] text-[#e10600]" />
+          <Star key={i} className="w-3.5 h-3.5 fill-[#C9A84C] text-[#C9A84C]" />
         ))}
       </div>
-      <div className="flex items-center gap-4">
-        <img src={testimonial.avatar} alt={testimonial.name} className="w-12 h-12 rounded-full object-cover" />
+      <div className="flex items-center gap-4 pt-4 border-t border-[rgba(201,168,76,0.15)]">
+        <img src={testimonial.avatar} alt="" className="w-12 h-12 object-cover rounded-[2px] border border-[rgba(201,168,76,0.3)]" loading="lazy" />
         <div>
-          <p className="font-semibold">{testimonial.name}</p>
-          <p className="text-white/40 text-sm">{testimonial.role}</p>
+          <p className="font-display text-sm font-bold uppercase">{testimonial.name}</p>
+          <p className="font-body text-xs text-[#888888]">{testimonial.role}</p>
         </div>
       </div>
-    </motion.div>
+    </article>
   )
 }

@@ -5,7 +5,7 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     try {
-      const saved = localStorage.getItem('asad_user')
+      const saved = localStorage.getItem('aurex_user')
       return saved ? JSON.parse(saved) : null
     } catch {
       return null
@@ -13,14 +13,14 @@ export function AuthProvider({ children }) {
   })
 
   useEffect(() => {
-    if (user) localStorage.setItem('asad_user', JSON.stringify(user))
-    else localStorage.removeItem('asad_user')
+    if (user) localStorage.setItem('aurex_user', JSON.stringify(user))
+    else localStorage.removeItem('aurex_user')
   }, [user])
 
   const login = (email, password) => {
     const mockUser = {
       id: 1,
-      name: 'Asad Athlete',
+      name: 'Aurex Athlete',
       email,
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80',
       phone: '+92 300 1234567',
@@ -28,7 +28,7 @@ export function AuthProvider({ children }) {
       memberSince: '2024',
     }
     setUser(mockUser)
-    localStorage.setItem('asad_token', 'mock-jwt-token')
+    localStorage.setItem('aurex_token', 'mock-jwt-token')
     return mockUser
   }
 
@@ -43,13 +43,13 @@ export function AuthProvider({ children }) {
       memberSince: new Date().getFullYear().toString(),
     }
     setUser(mockUser)
-    localStorage.setItem('asad_token', 'mock-jwt-token')
+    localStorage.setItem('aurex_token', 'mock-jwt-token')
     return mockUser
   }
 
   const logout = () => {
     setUser(null)
-    localStorage.removeItem('asad_token')
+    localStorage.removeItem('aurex_token')
   }
 
   const updateProfile = (updates) => setUser((prev) => ({ ...prev, ...updates }))

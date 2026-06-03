@@ -1,98 +1,80 @@
 import { Link } from 'react-router-dom'
-import { Share2, Globe, Mail, MapPin, Phone, MessageCircle, Video } from 'lucide-react'
-import Logo from './Logo'
+import { Mail, MapPin, Phone, MessageCircle } from 'lucide-react'
 
-const shopLinks = [
-  { to: '/shop', label: 'All Products' },
-  { to: '/shop?category=gym-wear', label: 'Gym Wear' },
-  { to: '/shop?category=football', label: 'Football' },
-  { to: '/shop?category=sneakers', label: 'Sneakers' },
-]
-
-const companyLinks = [
-  { to: '/about', label: 'About Us' },
-  { to: '/contact', label: 'Contact' },
+const quick = [
+  { to: '/shop', label: 'Shop All' },
+  { to: '/categories', label: 'Categories' },
+  { to: '/about', label: 'About' },
   { to: '/faq', label: 'FAQ' },
+  { to: '/contact', label: 'Contact' },
 ]
 
-const accountLinks = [
-  { to: '/login', label: 'Login' },
-  { to: '/signup', label: 'Sign Up' },
-  { to: '/profile', label: 'My Account' },
-  { to: '/wishlist', label: 'Wishlist' },
+const sports = [
+  { to: '/shop?category=football', label: 'Football' },
+  { to: '/shop?category=cricket', label: 'Cricket' },
+  { to: '/shop?category=gym-wear', label: 'Training' },
+  { to: '/shop?category=running', label: 'Athletics' },
 ]
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0a0a0a] border-t border-white/10 mt-20">
+    <footer className="bg-[#080808] mt-20">
+      <div className="h-px w-full bg-[#C9A84C]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-          <div className="lg:col-span-2 space-y-6">
-            <Logo className="h-12" />
-            <p className="text-white/50 text-sm leading-relaxed max-w-sm">
-              ASAD SPORTSWEAR delivers premium athletic apparel and gear. From gym wear to football kits,
-              we equip athletes who demand excellence.
-            </p>
-            <div className="flex gap-4">
-              {[Share2, Globe, MessageCircle, Video].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-[#e10600] hover:text-[#e10600] transition-colors"
-                >
-                  <Icon className="w-4 h-4" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div>
+            <Link to="/" className="font-display text-[32px] font-bold uppercase text-[#C9A84C] block">
+              Aurex Sports
+            </Link>
+            <p className="font-body text-sm text-[#888888] mt-4 leading-relaxed">Premium team sportswear built for champions.</p>
+            <div className="flex gap-3 mt-6">
+              {['IG', 'FB', 'X'].map((s) => (
+                <a key={s} href="#" className="w-10 h-10 border border-[rgba(201,168,76,0.2)] flex items-center justify-center text-white hover:text-[#C9A84C] hover:border-[#C9A84C] text-xs font-display rounded-[2px]">
+                  {s}
                 </a>
               ))}
             </div>
           </div>
-
           <div>
-            <h4 className="font-display text-lg uppercase tracking-wide mb-4">Shop</h4>
+            <h4 className="font-display text-sm font-bold uppercase text-white mb-5">Quick Links</h4>
             <ul className="space-y-3">
-              {shopLinks.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className="text-white/50 text-sm hover:text-[#e10600] transition-colors">
-                    {link.label}
-                  </Link>
+              {quick.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="footer-link">{l.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
-
           <div>
-            <h4 className="font-display text-lg uppercase tracking-wide mb-4">Company</h4>
+            <h4 className="font-display text-sm font-bold uppercase text-white mb-5">Sports</h4>
             <ul className="space-y-3">
-              {companyLinks.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className="text-white/50 text-sm hover:text-[#e10600] transition-colors">
-                    {link.label}
-                  </Link>
+              {sports.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="footer-link">{l.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
-
           <div>
-            <h4 className="font-display text-lg uppercase tracking-wide mb-4">Account</h4>
-            <ul className="space-y-3">
-              {accountLinks.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className="text-white/50 text-sm hover:text-[#e10600] transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+            <h4 className="font-display text-sm font-bold uppercase text-white mb-5">Contact</h4>
+            <ul className="space-y-3 font-body text-[13px] text-[#888888]">
+              <li className="flex gap-2"><Mail className="w-4 h-4 text-[#C9A84C] shrink-0" /> hello@aurexsports.com</li>
+              <li className="flex gap-2"><Phone className="w-4 h-4 text-[#C9A84C] shrink-0" /> +92 305 662 3594</li>
+              <li className="flex gap-2"><MapPin className="w-4 h-4 text-[#C9A84C] shrink-0" /> Valencia Town, Lahore</li>
+              <li className="flex gap-2"><MessageCircle className="w-4 h-4 text-[#C9A84C] shrink-0" /> WhatsApp Support</li>
             </ul>
           </div>
         </div>
-
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-6">
-          <div className="space-y-2 text-white/40 text-sm">
-            <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#e10600]" /> Lahore, Pakistan</p>
-            <p className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#e10600]" /> +92 300 1234567</p>
-            <p className="flex items-center gap-2"><Mail className="w-4 h-4 text-[#e10600]" /> hello@asadsportswear.com</p>
+        <div className="h-px w-full bg-[rgba(201,168,76,0.2)] mt-12 mb-6" />
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="font-body text-xs text-[#888888]">© {new Date().getFullYear()} Aurex Sports. All rights reserved.</p>
+          <div className="flex gap-2">
+            {['Visa', 'Mastercard', 'COD'].map((p) => (
+              <span key={p} className="font-display text-[10px] uppercase border border-[rgba(201,168,76,0.3)] px-2 py-1 text-[#888888] rounded-[2px]">
+                {p}
+              </span>
+            ))}
           </div>
-          <p className="text-white/30 text-sm">© {new Date().getFullYear()} ASAD SPORTSWEAR. All rights reserved.</p>
         </div>
       </div>
     </footer>

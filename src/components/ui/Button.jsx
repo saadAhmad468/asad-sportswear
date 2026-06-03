@@ -1,30 +1,8 @@
-import { motion } from 'framer-motion'
-
-const variants = {
-  primary: 'btn-primary',
-  outline: 'btn-outline',
-  ghost: 'btn-ghost',
-}
-
-export default function Button({
-  children,
-  variant = 'primary',
-  className = '',
-  disabled = false,
-  type = 'button',
-  onClick,
-  ...props
-}) {
+export default function Button({ children, variant = 'primary', className = '', disabled = false, type = 'button', onClick, ...props }) {
+  const v = { primary: 'btn-primary', secondary: 'btn-secondary', outline: 'btn-outline', ghost: 'btn-ghost' }
   return (
-    <motion.button
-      type={type}
-      disabled={disabled}
-      onClick={onClick}
-      whileTap={{ scale: disabled ? 1 : 0.98 }}
-      className={`${variants[variant]} ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
-      {...props}
-    >
+    <button type={type} disabled={disabled} onClick={onClick} className={`${v[variant] || v.primary} ${disabled ? 'opacity-50' : ''} ${className}`} {...props}>
       {children}
-    </motion.button>
+    </button>
   )
 }

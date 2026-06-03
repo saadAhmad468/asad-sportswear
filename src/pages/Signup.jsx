@@ -27,7 +27,7 @@ export default function Signup() {
       <SEO title="Sign Up" />
       <div className="w-full max-w-md">
         <div className="text-center mb-10">
-          <h1 className="font-display text-5xl uppercase tracking-wide">Join ASAD</h1>
+          <h1 className="font-display text-5xl uppercase tracking-wide">Join Aurex</h1>
           <p className="text-white/50 mt-2">Create your athlete account</p>
         </div>
         <form onSubmit={handleSubmit} className="glass p-8 space-y-5">
@@ -39,7 +39,7 @@ export default function Signup() {
           <Button type="submit" className="w-full">Create Account</Button>
           <p className="text-center text-white/50 text-sm">
             Already have an account?{' '}
-            <Link to="/login" className="text-[#e10600] hover:underline">Login</Link>
+            <Link to="/login" className="text-[#C9A84C] hover:underline">Login</Link>
           </p>
         </form>
       </div>

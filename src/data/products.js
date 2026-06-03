@@ -1,7 +1,7 @@
 export const products = [
   {
     id: 1,
-    title: 'ASAD Pro Compression Tee',
+    title: 'Aurex Pro Compression Tee',
     category: 'gym-wear',
     price: 3499,
     oldPrice: 4499,
@@ -16,7 +16,7 @@ export const products = [
     ],
     stock: 45,
     tags: ['bestseller', 'compression', 'new'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
   {
     id: 2,
@@ -52,7 +52,7 @@ export const products = [
   },
   {
     id: 4,
-    title: 'ASAD Pro Tank Top',
+    title: 'Aurex Pro Tank Top',
     category: 'gym-wear',
     price: 1999,
     oldPrice: null,
@@ -64,7 +64,7 @@ export const products = [
     images: ['https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80'],
     stock: 72,
     tags: ['summer', 'tank'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
   {
     id: 5,
@@ -80,7 +80,7 @@ export const products = [
     images: ['https://images.unsplash.com/photo-1518310383802-640c2eadaba6?w=800&q=80'],
     stock: 50,
     tags: ['women', 'support'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
   {
     id: 6,
@@ -148,7 +148,7 @@ export const products = [
   },
   {
     id: 10,
-    title: 'ASAD Match Football Size 5',
+    title: 'Aurex Match Football Size 5',
     category: 'football',
     price: 3499,
     oldPrice: 3999,
@@ -157,10 +157,13 @@ export const products = [
     colors: ['White/Red', 'White/Black'],
     rating: 4.9,
     reviews: 445,
-    images: ['https://images.unsplash.com/photo-1614632537428-1e6c2d0e0b0f?w=800&q=80'],
+    images: [
+      'https://images.unsplash.com/photo-1552318971-3584f1f78b35?w=800&q=80',
+      'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&q=80',
+    ],
     stock: 40,
     tags: ['bestseller', 'ball'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
   {
     id: 11,
@@ -173,7 +176,7 @@ export const products = [
     colors: ['White'],
     rating: 4.7,
     reviews: 87,
-    images: ['https://images.unsplash.com/photo-1531415070595-ddd2afe0bc09?w=800&q=80'],
+    images: ['https://images.unsplash.com/photo-1674986778924-7a33c1531443?w=800&q=80'],
     stock: 35,
     tags: ['cricket', 'whites'],
     brand: 'Elite Kit',
@@ -189,7 +192,7 @@ export const products = [
     colors: ['White', 'Cream'],
     rating: 4.6,
     reviews: 72,
-    images: ['https://images.unsplash.com/photo-1624526269422-ef8d3f40d781?w=800&q=80'],
+    images: ['https://images.unsplash.com/photo-1512719994953-eabf50895df7?w=800&q=80'],
     stock: 42,
     tags: ['cricket', 'whites'],
     brand: 'Elite Kit',
@@ -205,7 +208,7 @@ export const products = [
     colors: ['White/Red', 'White/Blue'],
     rating: 4.8,
     reviews: 134,
-    images: ['https://images.unsplash.com/photo-1593341646782-7709e4ed0b0b?w=800&q=80'],
+    images: ['https://images.unsplash.com/photo-1774600551361-1b7674d1e48c?w=800&q=80'],
     stock: 25,
     tags: ['gloves', 'protection'],
     brand: 'Elite Kit',
@@ -216,12 +219,12 @@ export const products = [
     category: 'cricket',
     price: 1299,
     oldPrice: 1599,
-    description: 'Structured cricket cap with embroidered ASAD logo. Sun protection on the field.',
+    description: 'Structured cricket cap with embroidered Aurex logo. Sun protection on the field.',
     sizes: ['One Size'],
     colors: ['Navy', 'Maroon', 'Green'],
     rating: 4.4,
     reviews: 56,
-    images: ['https://images.unsplash.com/photo-1589182371939-4c8f4e4e4b0b?w=800&q=80'],
+    images: ['https://images.unsplash.com/photo-1596472539315-ef9d8b16994f?w=800&q=80'],
     stock: 80,
     tags: ['cap'],
     brand: 'Elite Kit',
@@ -292,7 +295,7 @@ export const products = [
   },
   {
     id: 19,
-    title: 'ASAD Oversized Hoodie',
+    title: 'Aurex Oversized Hoodie',
     category: 'hoodies',
     price: 5499,
     oldPrice: 6999,
@@ -304,7 +307,7 @@ export const products = [
     images: ['https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80'],
     stock: 40,
     tags: ['bestseller', 'hoodie'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
   {
     id: 20,
@@ -320,7 +323,7 @@ export const products = [
     images: ['https://images.unsplash.com/photo-1578587018452-892bace9663f?w=800&q=80'],
     stock: 35,
     tags: ['zip', 'training'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
   {
     id: 21,
@@ -328,7 +331,7 @@ export const products = [
     category: 'hoodies',
     price: 4499,
     oldPrice: 5499,
-    description: 'Trend-forward cropped hoodie with bold ASAD branding. Gym to street versatility.',
+    description: 'Trend-forward cropped hoodie with bold Aurex branding. Gym to street versatility.',
     sizes: ['XS', 'S', 'M', 'L'],
     colors: ['Black', 'White', 'Red'],
     rating: 4.6,
@@ -336,7 +339,7 @@ export const products = [
     images: ['https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&q=80'],
     stock: 28,
     tags: ['women', 'cropped'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
   {
     id: 22,
@@ -352,7 +355,7 @@ export const products = [
     images: ['https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80'],
     stock: 20,
     tags: ['bestseller', 'set'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
   {
     id: 23,
@@ -368,7 +371,7 @@ export const products = [
     images: ['https://images.unsplash.com/photo-1506629901453-efceea453f5f?w=800&q=80'],
     stock: 45,
     tags: ['pants'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
   {
     id: 24,
@@ -404,7 +407,7 @@ export const products = [
   },
   {
     id: 26,
-    title: 'ASAD Lifestyle Sneakers',
+    title: 'Aurex Lifestyle Sneakers',
     category: 'sneakers',
     price: 8999,
     oldPrice: 10499,
@@ -416,7 +419,7 @@ export const products = [
     images: ['https://images.unsplash.com/photo-1606107557195-0a74c9df4fca?w=800&q=80'],
     stock: 35,
     tags: ['lifestyle'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
   {
     id: 27,
@@ -464,7 +467,7 @@ export const products = [
     images: ['https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&q=80'],
     stock: 90,
     tags: ['bottle', 'bestseller'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
   {
     id: 30,
@@ -512,7 +515,7 @@ export const products = [
     images: ['https://images.unsplash.com/photo-1601925260368-ae2f83b8a125?w=800&q=80'],
     stock: 48,
     tags: ['yoga', 'mat'],
-    brand: 'ASAD Pro',
+    brand: 'Aurex Pro',
   },
 ]
 

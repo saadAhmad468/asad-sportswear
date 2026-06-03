@@ -13,7 +13,7 @@ const values = [
 export default function About() {
   return (
     <div>
-      <SEO title="About Us" description="Learn about ASAD SPORTSWEAR — our mission, values, and commitment to athletes." />
+      <SEO title="About Us" description="Learn about Aurex Sports — our mission, values, and commitment to athletes." />
       <section className="relative pt-32 pb-20 min-h-[50vh] flex items-center">
         <img
           src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1920&q=80"
@@ -28,14 +28,14 @@ export default function About() {
             animate={{ opacity: 1, y: 0 }}
             className="font-display text-6xl md:text-8xl uppercase mt-8"
           >
-            Born To <span className="text-[#e10600]">Perform</span>
+            Born To <span className="text-[#C9A84C]">Perform</span>
           </motion.h1>
         </div>
       </section>
 
       <section className="py-20 px-4 max-w-4xl mx-auto text-center">
         <p className="text-white/60 text-lg leading-relaxed">
-          ASAD SPORTSWEAR was founded with a single mission: to deliver world-class athletic apparel
+          Aurex Sports was founded with a single mission: to deliver world-class athletic apparel
           accessible to every athlete in Pakistan. From local football clubs to gym enthusiasts, we equip
           those who refuse to settle for ordinary.
         </p>
@@ -57,7 +57,7 @@ export default function About() {
               of what athletes need.
             </p>
             <p className="text-white/60 leading-relaxed">
-              Today, ASAD SPORTSWEAR offers over 30 products spanning gym wear, football kits, cricket
+              Today, Aurex Sports offers over 30 products spanning gym wear, football kits, cricket
               gear, running apparel, sneakers, and fitness accessories — all crafted for performance.
             </p>
           </div>
@@ -77,7 +77,7 @@ export default function About() {
                 transition={{ delay: i * 0.1 }}
                 className="text-center p-6"
               >
-                <v.icon className="w-10 h-10 text-[#e10600] mx-auto mb-4" />
+                <v.icon className="w-10 h-10 text-[#C9A84C] mx-auto mb-4" />
                 <h3 className="font-display text-xl uppercase mb-2">{v.title}</h3>
                 <p className="text-white/50 text-sm">{v.desc}</p>
               </motion.div>

@@ -59,18 +59,18 @@ export default function ProductDetail() {
       />
 
       <div className="grid lg:grid-cols-2 gap-12 mb-20">
-        <ProductGallery images={product.images} title={product.title} />
+        <ProductGallery images={product.images} title={product.title} category={product.category} />
 
         <div className="space-y-6">
           <div>
-            <p className="text-[#e10600] text-sm uppercase tracking-widest mb-2">{product.brand}</p>
+            <p className="text-[#C9A84C] text-sm uppercase tracking-widest mb-2">{product.brand}</p>
             <h1 className="font-display text-4xl md:text-5xl uppercase tracking-wide">{product.title}</h1>
           </div>
 
           <div className="flex items-center gap-3">
             <div className="flex">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-[#e10600] text-[#e10600]' : 'text-white/20'}`} />
+                <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-[#C9A84C] text-[#C9A84C]' : 'text-white/20'}`} />
               ))}
             </div>
             <span className="text-white/50">{product.rating} ({product.reviews} reviews)</span>
@@ -81,7 +81,7 @@ export default function ProductDetail() {
             {product.oldPrice && (
               <>
                 <span className="text-white/40 text-xl line-through">{formatPrice(product.oldPrice)}</span>
-                <span className="bg-[#e10600] text-white text-xs font-bold px-2 py-1">-{discount}%</span>
+                <span className="bg-[#C9A84C] text-white text-xs font-bold px-2 py-1">-{discount}%</span>
               </>
             )}
           </div>
@@ -96,7 +96,7 @@ export default function ProductDetail() {
                   key={s}
                   onClick={() => setSize(s)}
                   className={`min-w-[48px] px-4 py-2 border text-sm transition-colors ${
-                    selectedSize === s ? 'border-[#e10600] text-[#e10600] bg-[#e10600]/10' : 'border-white/20 hover:border-white/50'
+                    selectedSize === s ? 'border-[#C9A84C] text-[#C9A84C] bg-[#C9A84C]/10' : 'border-white/20 hover:border-white/50'
                   }`}
                 >
                   {s}
@@ -113,7 +113,7 @@ export default function ProductDetail() {
                   key={c}
                   onClick={() => setColor(c)}
                   className={`px-4 py-2 border text-sm transition-colors ${
-                    selectedColor === c ? 'border-[#e10600] text-[#e10600]' : 'border-white/20 hover:border-white/50'
+                    selectedColor === c ? 'border-[#C9A84C] text-[#C9A84C]' : 'border-white/20 hover:border-white/50'
                   }`}
                 >
                   {c}
@@ -125,9 +125,9 @@ export default function ProductDetail() {
           <div>
             <p className="text-xs uppercase tracking-widest text-white/50 mb-3">Quantity</p>
             <div className="flex items-center gap-4">
-              <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-10 h-10 border border-white/20 hover:border-[#e10600]">−</button>
+              <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-10 h-10 border border-white/20 hover:border-[#C9A84C]">−</button>
               <span className="w-8 text-center">{qty}</span>
-              <button onClick={() => setQty(Math.min(product.stock, qty + 1))} className="w-10 h-10 border border-white/20 hover:border-[#e10600]">+</button>
+              <button onClick={() => setQty(Math.min(product.stock, qty + 1))} className="w-10 h-10 border border-white/20 hover:border-[#C9A84C]">+</button>
               <span className="text-white/40 text-sm">{product.stock} in stock</span>
             </div>
           </div>
@@ -142,7 +142,7 @@ export default function ProductDetail() {
                 addToast(wished ? 'Removed from wishlist' : 'Added to wishlist')
               }}
               className={`px-6 py-3 border flex items-center justify-center gap-2 transition-colors ${
-                wished ? 'border-[#e10600] text-[#e10600]' : 'border-white/20 hover:border-[#e10600]'
+                wished ? 'border-[#C9A84C] text-[#C9A84C]' : 'border-white/20 hover:border-[#C9A84C]'
               }`}
             >
               <Heart className={`w-5 h-5 ${wished ? 'fill-current' : ''}`} />
@@ -157,7 +157,7 @@ export default function ProductDetail() {
               { icon: RotateCcw, text: '30-day returns' },
             ].map(({ icon: Icon, text }) => (
               <div key={text} className="text-center">
-                <Icon className="w-5 h-5 text-[#e10600] mx-auto mb-2" />
+                <Icon className="w-5 h-5 text-[#C9A84C] mx-auto mb-2" />
                 <p className="text-white/40 text-xs">{text}</p>
               </div>
             ))}
@@ -176,7 +176,7 @@ export default function ProductDetail() {
       {related.length > 0 && (
         <section>
           <h2 className="section-title mb-8">You May Also Like</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {related.map((p, i) => (
               <ProductCard key={p.id} product={p} index={i} />
             ))}

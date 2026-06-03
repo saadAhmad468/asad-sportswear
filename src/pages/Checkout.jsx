@@ -34,8 +34,8 @@ export default function Checkout() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    const orderId = `ASAD-${Date.now()}`
-    sessionStorage.setItem('asad_last_order', orderId)
+    const orderId = `AUREX-${Date.now()}`
+    sessionStorage.setItem('aurex_last_order', orderId)
     clearCart()
     navigate(`/order-success?order=${orderId}`)
   }
@@ -70,8 +70,8 @@ export default function Checkout() {
               { id: 'card', label: 'Credit / Debit Card (Demo)' },
               { id: 'bank', label: 'Bank Transfer' },
             ].map((method) => (
-              <label key={method.id} className={`flex items-center gap-3 p-4 border cursor-pointer transition-colors ${form.payment === method.id ? 'border-[#e10600] bg-[#e10600]/5' : 'border-white/10 hover:border-white/30'}`}>
-                <input type="radio" name="payment" value={method.id} checked={form.payment === method.id} onChange={(e) => setForm({ ...form, payment: e.target.value })} className="accent-[#e10600]" />
+              <label key={method.id} className={`flex items-center gap-3 p-4 border cursor-pointer transition-colors ${form.payment === method.id ? 'border-[#C9A84C] bg-[#C9A84C]/5' : 'border-white/10 hover:border-white/30'}`}>
+                <input type="radio" name="payment" value={method.id} checked={form.payment === method.id} onChange={(e) => setForm({ ...form, payment: e.target.value })} className="accent-[#C9A84C]" />
                 {method.label}
               </label>
             ))}

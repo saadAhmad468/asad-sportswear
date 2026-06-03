@@ -1,3 +1,5 @@
+import { CRICKET_IMAGE } from '../utils/productImages'
+
 export const categories = [
   {
     id: 'gym-wear',
@@ -19,7 +21,7 @@ export const categories = [
     id: 'cricket',
     name: 'Cricket',
     slug: 'cricket',
-    image: 'https://images.unsplash.com/photo-1531415070595-ddd2afe0bc09?w=800&q=80',
+    image: CRICKET_IMAGE,
     description: 'Cricket whites, pads, and tournament gear.',
     productCount: 4,
   },
@@ -68,7 +70,7 @@ export const categories = [
 export const homeCategories = [
   { id: 'gym-wear', name: 'Gym Wear', image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80' },
   { id: 'football', name: 'Football', image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80' },
-  { id: 'cricket', name: 'Cricket', image: 'https://images.unsplash.com/photo-1531415070595-ddd2afe0bc09?w=600&q=80' },
+  { id: 'cricket', name: 'Cricket', image: CRICKET_IMAGE },
   { id: 'running', name: 'Running', image: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&q=80' },
   { id: 'accessories', name: 'Accessories', image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80' },
 ]

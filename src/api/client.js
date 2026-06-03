@@ -13,7 +13,7 @@ export async function apiClient(endpoint, options = {}) {
 
   if (body) config.body = JSON.stringify(body)
 
-  const token = localStorage.getItem('asad_token')
+  const token = localStorage.getItem('aurex_token')
   if (token) config.headers.Authorization = `Bearer ${token}`
 
   const response = await fetch(`${API_BASE}${endpoint}`, config)

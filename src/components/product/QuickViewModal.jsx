@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Star } from 'lucide-react'
 import Modal from '../ui/Modal'
+import ProductImage from '../ui/ProductImage'
 import Button from '../ui/Button'
 import { formatPrice, calcDiscount } from '../../utils/format'
 import { useCart } from '../../context/CartContext'
@@ -26,18 +27,21 @@ export default function QuickViewModal({ product, isOpen, onClose }) {
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="xl">
       <div className="grid md:grid-cols-2 gap-8">
-        <div className="aspect-square bg-[#141414] overflow-hidden">
-          <img src={product.images[0]} alt={product.title} className="w-full h-full object-cover" />
-        </div>
+        <ProductImage
+          src={product.images?.[0]}
+          alt={product.title}
+          category={product.category}
+          aspectClass="aspect-square"
+        />
         <div className="space-y-4">
-          <p className="text-[#e10600] text-sm uppercase tracking-widest">{product.brand}</p>
+          <p className="text-[#C9A84C] text-sm uppercase tracking-widest">{product.brand}</p>
           <h2 className="font-display text-3xl uppercase">{product.title}</h2>
           <div className="flex items-center gap-2">
             <div className="flex">
               {[...Array(5)].map((_, i) => (
                 <Star
                   key={i}
-                  className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-[#e10600] text-[#e10600]' : 'text-white/20'}`}
+                  className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-[#C9A84C] text-[#C9A84C]' : 'text-white/20'}`}
                 />
               ))}
             </div>
@@ -48,7 +52,7 @@ export default function QuickViewModal({ product, isOpen, onClose }) {
             {product.oldPrice && (
               <>
                 <span className="text-white/40 line-through">{formatPrice(product.oldPrice)}</span>
-                <span className="text-[#e10600] text-sm font-bold">-{discount}%</span>
+                <span className="text-[#C9A84C] text-sm font-bold">-{discount}%</span>
               </>
             )}
           </div>
@@ -61,7 +65,7 @@ export default function QuickViewModal({ product, isOpen, onClose }) {
                   key={s}
                   onClick={() => setSize(s)}
                   className={`px-4 py-2 text-sm border transition-colors ${
-                    size === s ? 'border-[#e10600] text-[#e10600]' : 'border-white/20 hover:border-white/50'
+                    size === s ? 'border-[#C9A84C] text-[#C9A84C]' : 'border-white/20 hover:border-white/50'
                   }`}
                 >
                   {s}
@@ -77,7 +81,7 @@ export default function QuickViewModal({ product, isOpen, onClose }) {
                   key={c}
                   onClick={() => setColor(c)}
                   className={`px-4 py-2 text-sm border transition-colors ${
-                    color === c ? 'border-[#e10600] text-[#e10600]' : 'border-white/20 hover:border-white/50'
+                    color === c ? 'border-[#C9A84C] text-[#C9A84C]' : 'border-white/20 hover:border-white/50'
                   }`}
                 >
                   {c}

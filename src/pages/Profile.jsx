@@ -8,8 +8,8 @@ import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 
 const mockOrders = [
-  { id: 'ASAD-2025-001', date: '2025-05-10', total: 12499, status: 'Delivered', items: 2 },
-  { id: 'ASAD-2025-002', date: '2025-04-22', total: 5499, status: 'Shipped', items: 1 },
+  { id: 'AUREX-2025-001', date: '2025-05-10', total: 12499, status: 'Delivered', items: 2 },
+  { id: 'AUREX-2025-002', date: '2025-04-22', total: 5499, status: 'Shipped', items: 1 },
 ]
 
 export default function Profile() {
@@ -34,7 +34,7 @@ export default function Profile() {
       <div className="grid lg:grid-cols-4 gap-8 mt-8">
         <aside className="glass p-6 h-fit">
           <div className="text-center mb-6">
-            <img src={user.avatar} alt={user.name} className="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-2 border-[#e10600]" />
+            <img src={user.avatar} alt={user.name} className="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-2 border-[#C9A84C]" />
             <h2 className="font-semibold text-lg">{user.name}</h2>
             <p className="text-white/40 text-sm">{user.email}</p>
             <p className="text-white/30 text-xs mt-1">Member since {user.memberSince}</p>
@@ -49,7 +49,7 @@ export default function Profile() {
                 <Icon className="w-4 h-4" /> {label}
               </button>
             ))}
-            <button onClick={logout} className="w-full flex items-center gap-3 px-4 py-3 text-sm text-[#e10600] hover:bg-[#e10600]/10 transition-colors mt-4">
+            <button onClick={logout} className="w-full flex items-center gap-3 px-4 py-3 text-sm text-[#C9A84C] hover:bg-[#C9A84C]/10 transition-colors mt-4">
               <LogOut className="w-4 h-4" /> Logout
             </button>
           </nav>
@@ -59,7 +59,7 @@ export default function Profile() {
           <div className="glass p-6">
             <div className="flex items-center justify-between mb-6">
               <h3 className="font-display text-2xl uppercase">Account Details</h3>
-              <button onClick={() => (editing ? handleSave() : setEditing(true))} className="flex items-center gap-2 text-sm text-[#e10600]">
+              <button onClick={() => (editing ? handleSave() : setEditing(true))} className="flex items-center gap-2 text-sm text-[#C9A84C]">
                 <Edit2 className="w-4 h-4" /> {editing ? 'Save' : 'Edit'}
               </button>
             </div>

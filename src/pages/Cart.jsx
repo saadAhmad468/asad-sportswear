@@ -30,22 +30,22 @@ export default function Cart() {
               <div key={item.cartId} className="glass p-4 flex gap-4">
                 <img src={item.image} alt={item.title} className="w-24 h-28 object-cover bg-[#141414]" />
                 <div className="flex-1 min-w-0">
-                  <Link to={`/product/${item.id}`} className="font-medium hover:text-[#e10600] transition-colors">
+                  <Link to={`/product/${item.id}`} className="font-medium hover:text-[#C9A84C] transition-colors">
                     {item.title}
                   </Link>
                   <p className="text-white/40 text-sm mt-1">{item.size} / {item.color}</p>
-                  <p className="text-[#e10600] font-semibold mt-2">{formatPrice(item.price)}</p>
+                  <p className="text-[#C9A84C] font-semibold mt-2">{formatPrice(item.price)}</p>
                   <div className="flex items-center justify-between mt-4">
                     <div className="flex items-center gap-3">
-                      <button onClick={() => updateQuantity(item.cartId, item.quantity - 1)} className="w-8 h-8 border border-white/20 flex items-center justify-center hover:border-[#e10600]">
+                      <button onClick={() => updateQuantity(item.cartId, item.quantity - 1)} className="w-8 h-8 border border-white/20 flex items-center justify-center hover:border-[#C9A84C]">
                         <Minus className="w-3 h-3" />
                       </button>
                       <span>{item.quantity}</span>
-                      <button onClick={() => updateQuantity(item.cartId, item.quantity + 1)} className="w-8 h-8 border border-white/20 flex items-center justify-center hover:border-[#e10600]">
+                      <button onClick={() => updateQuantity(item.cartId, item.quantity + 1)} className="w-8 h-8 border border-white/20 flex items-center justify-center hover:border-[#C9A84C]">
                         <Plus className="w-3 h-3" />
                       </button>
                     </div>
-                    <button onClick={() => removeFromCart(item.cartId)} className="text-white/40 hover:text-[#e10600]">
+                    <button onClick={() => removeFromCart(item.cartId)} className="text-white/40 hover:text-[#C9A84C]">
                       <Trash2 className="w-5 h-5" />
                     </button>
                   </div>
@@ -53,7 +53,7 @@ export default function Cart() {
                 <p className="font-semibold hidden sm:block">{formatPrice(item.price * item.quantity)}</p>
               </div>
             ))}
-            <button onClick={clearCart} className="text-white/40 text-sm hover:text-[#e10600]">Clear Cart</button>
+            <button onClick={clearCart} className="text-white/40 text-sm hover:text-[#C9A84C]">Clear Cart</button>
           </div>
 
           <div className="glass p-6 h-fit sticky top-28 space-y-4">
@@ -68,7 +68,7 @@ export default function Cart() {
                 <span>{shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
               </div>
               {cartTotal < 5000 && (
-                <p className="text-[#e10600] text-xs">Add {formatPrice(5000 - cartTotal)} more for free shipping</p>
+                <p className="text-[#C9A84C] text-xs">Add {formatPrice(5000 - cartTotal)} more for free shipping</p>
               )}
             </div>
             <div className="border-t border-white/10 pt-4 flex justify-between text-lg font-bold">
@@ -76,7 +76,7 @@ export default function Cart() {
               <span>{formatPrice(total)}</span>
             </div>
             <Link to="/checkout"><Button className="w-full">Proceed to Checkout</Button></Link>
-            <Link to="/shop" className="block text-center text-white/50 text-sm hover:text-[#e10600]">Continue Shopping</Link>
+            <Link to="/shop" className="block text-center text-white/50 text-sm hover:text-[#C9A84C]">Continue Shopping</Link>
           </div>
         </div>
       )}

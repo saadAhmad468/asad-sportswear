@@ -5,7 +5,7 @@ const WishlistContext = createContext(null)
 export function WishlistProvider({ children }) {
   const [wishlist, setWishlist] = useState(() => {
     try {
-      const saved = localStorage.getItem('asad_wishlist')
+      const saved = localStorage.getItem('aurex_wishlist')
       return saved ? JSON.parse(saved) : []
     } catch {
       return []
@@ -13,7 +13,7 @@ export function WishlistProvider({ children }) {
   })
 
   useEffect(() => {
-    localStorage.setItem('asad_wishlist', JSON.stringify(wishlist))
+    localStorage.setItem('aurex_wishlist', JSON.stringify(wishlist))
   }, [wishlist])
 
   const toggleWishlist = (product) => {

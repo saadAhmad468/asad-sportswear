@@ -5,7 +5,7 @@ export const testimonials = [
     role: 'Semi-Pro Footballer',
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80',
     rating: 5,
-    text: 'The football kits are top-tier. Breathable fabric, perfect fit, and the customization options are incredible. ASAD is my go-to for match day.',
+    text: 'The football kits are top-tier. Breathable fabric, perfect fit, and the customization options are incredible. Aurex is my go-to for match day.',
   },
   {
     id: 2,
@@ -13,7 +13,7 @@ export const testimonials = [
     role: 'Fitness Coach',
     avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80',
     rating: 5,
-    text: 'Gym wear that actually performs. No compromises on quality — my clients love the ASAD Pro collection. Premium feel at a fair price.',
+    text: 'Gym wear that actually performs. No compromises on quality — my clients love the Aurex Pro collection. Premium feel at a fair price.',
   },
   {
     id: 3,
